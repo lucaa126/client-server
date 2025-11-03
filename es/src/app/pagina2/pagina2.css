@@ -1,0 +1,33 @@
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  font-family: Arial, sans-serif;
+  
+}
+
+.card {
+  background: #f7f9fc;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.section {
+  margin-top: 1rem;
+}
+
+h3, h4 {
+  color: #2a4d8f;
+  
+}
+h2{
+    text-align: center;
+}
+img {
+  max-width: 80%;
+  border-radius: 4px;
+  margin-top: 1rem;
+
+}

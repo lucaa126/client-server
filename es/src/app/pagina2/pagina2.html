@@ -1,0 +1,52 @@
+<h3>{{ data.title }}</h3>
+<p>{{ data.explanation }}</p>
+<img [src]="data.url">
+
+<div class="container" *ngIf="dati && dati.length > 0; ">
+  <h2>Magnetic Tempest Data</h2>
+
+  <div *ngFor="let evento of dati" class="card">
+    <h3>Evento: {{ evento.gstID }}</h3>
+    <p><strong>Inizio:</strong> {{ evento.startTime }}</p>
+    <p><strong>Versione:</strong> {{ evento.versionId }}</p>
+    <p><strong>Link evento:</strong> 
+      <a [href]="evento.link" target="_blank">{{ evento.link }}</a>
+    </p>
+
+
+    <div class="section">
+      <h4> Kp Index</h4>
+      <ul>
+        <li *ngFor="let kp of evento.allKpIndex">
+          <strong>Ora osservata:</strong> {{ kp.observedTime }} |
+          <strong>Valore:</strong> {{ kp.kpIndex }} |
+          <strong>Fonte:</strong> {{ kp.source }}
+        </li>
+      </ul>
+    </div>
+
+
+    <div class="section">
+      <h4> Eventi Collegati</h4>
+      <ul>
+        <li *ngFor="let link of evento.linkedEvents">
+          {{ link.activityID }}
+        </li>
+      </ul>
+    </div>
+
+
+    <div class="section">
+      <h4> Notifiche Inviate</h4>
+      <ul>
+        <li *ngFor="let msg of evento.sentNotifications">
+          <strong>ID Messaggio:</strong> {{ msg.messageID }} <br>
+          <strong>Orario:</strong> {{ msg.messageIssueTime }} <br>
+          <strong>Link:</strong> 
+          <a [href]="msg.messageURL" target="_blank">{{ msg.messageURL }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+

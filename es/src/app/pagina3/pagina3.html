@@ -1,0 +1,8 @@
+<input [(ngModel)]="elemento" placeholder="Aggiungi elemento">
+<button (click)="aggiungi()">Aggiungi</button>
+<ul>
+    <li *ngFor="let item of data">
+        {{ item.nome }} <small>({{ item.id }})</small>
+        <button (click)="delete(item.id)">Elimina</button>
+    </li>
+</ul>
